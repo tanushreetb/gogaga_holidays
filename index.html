@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gogaga Holidays - Booking System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar collapsed"> <!-- Start collapsed if needed or per toggle -->
+        <!-- Logo removed from here -->
+
+        <div class="nav-menu">
+            <div class="nav-section-title">MENU</div>
+            <a href="#" class="nav-item active">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <div class="nav-dropdown open">
+                <div class="nav-item">
+                    <i class="fa-solid fa-filter" style="color: #4f46e5;"></i>
+                    <span style="color: #4f46e5; font-weight: 700;">Leads</span>
+                    <i class="fa-solid fa-chevron-down chevron"></i>
+                </div>
+                <div class="submenu">
+                    <a href="#" class="sub-item">
+                        <i class="fa-solid fa-filter"></i>
+                        <span>Leads</span>
+                        <span class="badge" style="background: #d1fae5; color: #065f46;">30434</span>
+                    </a>
+                </div>
+            </div>
+
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Itineraries</span>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-cloud"></i>
+                <span>Google Reviews</span>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-ticket"></i>
+                <span>Vouchers</span>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-calculator"></i>
+                <span>Accounts</span>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Reports</span>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-headset"></i>
+                <span>Customer Support</span>
+            </a>
+
+            <div class="nav-section-title">USER CONTROL</div>
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-gear"></i>
+                <span>User Settings</span>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-sliders"></i>
+                <span>Masters Settings</span>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-user-tie"></i>
+                <span>HRM</span>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-building"></i>
+                <span>Assets Management</span>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+            </a>
+
+            <div class="nav-section-title">PARTICIPANTS</div>
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-users-rectangle"></i>
+                <span>Itinerary Customers</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-handshake"></i>
+                <span>Partners</span>
+            </a>
+            <a href="#" class="nav-item">
+                <i class="fa-solid fa-truck-field"></i>
+                <span>Suppliers</span>
+                <i class="fa-solid fa-chevron-right chevron"></i>
+            </a>
+
+            <div class="nav-section-title">MISCELLANEOUS</div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="header">
+            <div class="header-left">
+                <h1 class="nav-logo">gogaga</h1>
+                <i class="fa-solid fa-bars" id="sidebar-toggle"
+                    style="cursor: pointer; color: #64748b; font-size: 20px;"></i>
+            </div>
+            <div class="header-right">
+                <div class="user-profile">
+                    <span>Girish Kumar</span>
+                    <div class="user-avatar"><i class="fa-solid fa-user"></i></div>
+                </div>
+            </div>
+        </header>
+
+        <div class="page-container">
+            <!-- Tabs -->
+            <div class="main-tabs-wrapper">
+                <div class="main-tabs">
+                    <button class="tab-btn active">Indian Holidays</button>
+                    <button class="tab-btn">International Holidays</button>
+                </div>
+                <div class="sub-tabs">
+                    <button class="sub-tab-btn active">Package with Flights</button>
+                    <button class="sub-tab-btn">Package without Flights</button>
+                </div>
+            </div>
+
+            <!-- Search Filters -->
+            <section class="search-filter-section">
+                <!-- Row 1: Destination, Date, Passengers -->
+                <div class="filter-main-row">
+                    <div class="filter-card dest-card">
+                        <label>Destination</label>
+                        <input type="text" id="destination-input" class="filter-input-plain" placeholder="City">
+                        <div id="dest-autocomplete" class="autocomplete-list"></div>
+                    </div>
+                    <div class="filter-card date-card">
+                        <label>Trip start date</label>
+                        <div class="date-display" id="trip-date-trigger">Tue, Mar 12</div>
+                        <input type="date" class="hidden-date-input" id="trip-start-date" value="2025-03-12">
+                    </div>
+                    <div class="filter-card passengers-card" id="gogaga-passenger-toggle"> <label>No.of
+                            Passengers</label>
+                        <div class="select-wrapper" id="pax-display-trigger"> <span id="gogaga-passenger-text">2 Adult,
+                                2 Children</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div id="gogaga-passenger-dropdown" class="passengers-dropdown-menu">
+                            <div class="p-row">
+                                <div class="p-row-info"> <strong>Adults</strong> <span>12+ yrs</span> </div>
+                                <div class="counter-group"> <button type="button" class="count-btn minus"
+                                        onclick="updateCount('adults', -1)">-</button> <span id="adults-val">1</span>
+                                    <button type="button" class="count-btn plus"
+                                        onclick="updateCount('adults', 1)">+</button>
+                                </div>
+                            </div>
+                            <div class="p-row">
+                                <div class="p-row-info"> <strong>Children</strong> <span>2-12 yrs</span> </div>
+                                <div class="counter-group"> <button type="button" class="count-btn minus"
+                                        onclick="updateCount('children', -1)">-</button> <span
+                                        id="children-val">0</span> <button type="button" class="count-btn plus"
+                                        onclick="updateCount('children', 1)">+</button> </div>
+                            </div>
+                            <div class="pax-actions"> <button type="button" class="pax-done-btn"
+                                    id="pax-done-btn">Done</button> </div>
+                        </div>
+                    </div> <button class="search-btn-square"> <i class="fa-solid fa-magnifying-glass"></i> </button>
+                </div>
+
+                <!-- Row 2: Hotel & Meals -->
+                <div class="filter-options-row">
+                    <div class="option-group">
+                        <label class="bold-label">Hotel Standard</label>
+                        <div class="star-rating">
+                            <button class="star-btn">3 <i class="fa-regular fa-star"></i></button>
+                            <button class="star-btn">4 <i class="fa-regular fa-star"></i></button>
+                            <button class="star-btn active">5 <i class="fa-solid fa-star"></i></button>
+                        </div>
+                    </div>
+                    <div class="option-group">
+                        <label class="checkbox-wrapper">
+                            <span>Add Lunch</span>
+                            <input type="checkbox" checked>
+                            <span class="custom-check"></span>
+                        </label>
+                        <label class="checkbox-wrapper">
+                            <span>Add Dinner</span>
+                            <input type="checkbox">
+                            <span class="custom-check"></span>
+                        </label>
+                        <i class="fa-solid fa-circle-info info-icon-small"></i>
+                    </div>
+                </div>
+
+                <!-- Row 3: Route Selection (Styled as cards but usable) -->
+                <div class="route-search-row">
+                    <div class="route-card">
+                        <div class="route-part">
+                            <label>From</label>
+                            <select id="from-city-booking" class="route-select-hidden">
+                                <!-- Options populated by CSS or JS -->
+                            </select>
+                            <div class="route-val" id="from-city-display">Rajiv Gandhi International Airport (HYD),
+                                Hyderabad, India</div>
+                        </div>
+                        <div class="route-divider"></div>
+                        <div class="route-part date">
+                            <label>Departure Date</label>
+                            <div class="route-val" id="dep-date-display">Tue, Mar 12, 2025</div>
+                            <input type="date" class="hidden-date-input" id="departure-date" value="2025-03-12">
+                        </div>
+                    </div>
+
+                    <div class="exchange-circle">
+                        <i class="fa-solid fa-arrow-right-arrow-left"></i>
+                    </div>
+
+                    <div class="route-card">
+                        <div class="route-part">
+                            <label>To</label>
+                            <select id="to-city-booking" class="route-select-hidden">
+                                <!-- Options populated by CSS or JS -->
+                            </select>
+                            <div class="route-val" id="to-city-display">Mopa Airport India (GOX), Goa, India</div>
+                        </div>
+                        <div class="route-divider"></div>
+                        <div class="route-part date">
+                            <label>Return Date</label>
+                            <div class="route-val" id="ret-date-display">Sun, Mar 17, 2025</div>
+                            <input type="date" class="hidden-date-input" id="return-date" value="2025-03-17">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Flight Results Section -->
+            <div id="flight-results-section" class="flight-results-container" style="display: none;">
+                <!-- Blue Summary Bar (Upgraded) -->
+                <div class="compact-flight-card summary-card sticky-summary">
+                    <div class="flight-main-info">
+                        <div class="flight-segment">
+                            <label>Departure - <span id="summary-outbound-name">Air India</span></label>
+                            <div class="segment-details">
+                                <h1 id="summary-outbound-time">11:30 → 18:55</h1>
+                                <span class="price-val" id="summary-outbound-price">₹0.00</span>
+                            </div>
+                        </div>
+                        <div class="v-divider"></div>
+                        <div class="flight-segment">
+                            <label>Return - <span id="summary-inbound-name">IndiGo</span></label>
+                            <div class="segment-details">
+                                <h1 id="summary-inbound-time">00:50 → 01:55</h1>
+                                <span class="price-val" id="summary-inbound-price">₹0.00</span>
+                            </div>
+                        </div>
+                        <div class="v-divider"></div>
+                        <div class="flight-total-info">
+                            <p id="pax-count-summary">for 1 adult, 0 children</p>
+                            <div class="total-summary-group">
+                                <span>Total Round fare</span>
+                                <div class="total-amount-box">
+                                    <h2 id="total-price-display">₹0.00</h2>
+                                    <div class="price-tooltip" id="price-breakdown-tooltip">
+                                        <div class="tooltip-row"><span>Adults x 1</span><span
+                                                id="adult-breakdown">₹0</span></div>
+                                        <div class="tooltip-row"><span>Children x 0</span><span
+                                                id="child-breakdown">₹0</span></div>
+                                        <hr>
+                                        <div class="tooltip-row"><strong>Total</strong><strong
+                                                id="tooltip-total">₹0</strong></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="v-divider"></div>
+                        <div class="summary-action">
+                            <button class="book-now-btn" id="final-book-btn">Proceed to Book <i
+                                    class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filter & Sort Bar -->
+                <div class="filter-sort-bar">
+                    <div class="filter-group">
+                        <label>Sort By:</label>
+                        <select id="sort-selector">
+                            <option value="cheapest">Cheapest First</option>
+                            <option value="fastest">Fastest First</option>
+                            <option value="best">Best Value</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Stops:</label>
+                        <div class="filter-pills">
+                            <button class="pill active" data-stops="all">All</button>
+                            <button class="pill" data-stops="0">Non-stop</button>
+                            <button class="pill" data-stops="1">1 Stop</button>
+                        </div>
+                    </div>
+                    <div class="filter-group">
+                        <label>Airlines:</label>
+                        <select id="airline-filter">
+                            <option value="all">All Airlines</option>
+                            <option value="Air India">Air India</option>
+                            <option value="IndiGo">IndiGo</option>
+                            <option value="Star Air">Star Air</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Detailed Selection Grid (Now Dynamic) -->
+                <div class="flight-selection-grid" id="main-flight-grid">
+                    <!-- Column 1: Outbound -->
+                    <div class="selection-column" id="outbound-column">
+                        <div class="column-header-row">
+                            <span class="active-loc" id="out-loc-header">Outbound: Hyderabad(HYD)</span>
+                            <span>Departure</span><span>Duration</span><span>Arrival</span>
+                        </div>
+                        <div id="outbound-results-container">
+                            <!-- JS will inject flights here -->
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Inbound -->
+                    <div class="selection-column" id="inbound-column">
+                        <div class="column-header-row">
+                            <span class="active-loc" id="in-loc-header">Inbound: Goa(GOI)</span>
+                            <span>Departure</span><span>Duration</span><span>Arrival</span>
+                        </div>
+                        <div id="inbound-results-container">
+                            <!-- JS will inject flights here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
